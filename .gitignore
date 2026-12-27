@@ -1,5 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
 .env
 .env.*
 !.env.example
-node_modules/
+
+# Local archives, logs and temporary files
+*.zip
 *.log
+logs/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

@@ -1,4 +1,5 @@
 import {startTicketBridge} from './ticket-bridge.mjs';
+import {startMaintenanceWorker} from './maintenance.mjs';
 import {startDMWorker} from './dm-worker.mjs';
 import {startNotificationWorker} from './notifications.mjs';
 import {startRoleWorker} from './worker.mjs';
@@ -14,7 +15,7 @@ async function configuredGuild(){const {data,error}=await db.from('discord_integ
 const guildId=await configuredGuild();
 if(!guildId)throw new Error('Configure the Discord server in Embernix administration first.');
 const client=new Client({intents:[GatewayIntentBits.Guilds,GatewayIntentBits.GuildMessages,GatewayIntentBits.MessageContent]});
-client.once(Events.ClientReady,async c=>{try{const guild=await c.guilds.fetch(guildId);for(const command of commands){const existing=(await guild.commands.fetch()).find(x=>x.name===command.name);if(existing)await guild.commands.edit(existing.id,command);else await guild.commands.create(command);}startRoleWorker(db,c,guildId);startNotificationWorker(db,c,guildId);startDMWorker(db,c);startTicketBridge(db,c,guildId);console.log(`Ready as ${c.user.tag}; Supabase connected; ${commands.length} commands registered in ${guild.name}.`);}catch(e){console.error('Command registration failed:',e.message);}});
+client.once(Events.ClientReady,async c=>{try{const guild=await c.guilds.fetch(guildId);for(const command of commands){const existing=(await guild.commands.fetch()).find(x=>x.name===command.name);if(existing)await guild.commands.edit(existing.id,command);else await guild.commands.create(command);}startRoleWorker(db,c,guildId);startNotificationWorker(db,c,guildId);startDMWorker(db,c);startTicketBridge(db,c,guildId);startMaintenanceWorker(db);console.log(`Ready as ${c.user.tag}; Supabase connected; ${commands.length} commands registered in ${guild.name}.`);}catch(e){console.error('Command registration failed:',e.message);}});
 client.on(Events.InteractionCreate,async i=>{
  if(!i.isChatInputCommand()||i.commandName==='ticket-panel'||!commands.some(c=>c.name===i.commandName))return;
  try{
