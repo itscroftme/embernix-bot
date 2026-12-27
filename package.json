@@ -1,0 +1,1 @@
+{"name":"embernix-discord-bot","private":true,"type":"module","scripts":{"start":"node --env-file=.env index.mjs"},"engines":{"node":">=22"},"dependencies":{"discord.js":"^14.19.3","@supabase/supabase-js":"^2.90.0"}}
